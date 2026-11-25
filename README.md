@@ -1,8 +1,24 @@
-# notifySphere Web Push SDK (draft, v0.1.0)
+# notifySphere Web Push SDK (beta)
 
-Collect web push subscribers on your website and receive pushes sent from the notifySphere dashboard or REST API.
+Collect web push subscribers on your website and receive pushes sent from the [notifySphere](https://notifysphere.net) dashboard or REST API.
 
-Status: draft. Not published. Web push stays "coming soon" on notifysphere.net until a real browser test passes.
+notifySphere is one platform for push notifications (Android, iOS, web), the WhatsApp Business API, deep links and in-app support. Website: [notifysphere.net](https://notifysphere.net). Dashboard: [dashboard.notifysphere.net](https://dashboard.notifysphere.net).
+
+Status: beta. Tested in Chrome on desktop. Other browsers are still being verified.
+
+## Install
+
+```bash
+npm install notifysphere-web
+```
+
+Or load it from a CDN with a script tag:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/notifysphere-web/dist/notifysphere.js"></script>
+```
+
+The service worker file is in the package at `notifysphere-web/dist/notifysphere-sw.js`, and on the CDN at `https://cdn.jsdelivr.net/npm/notifysphere-web/dist/notifysphere-sw.js`. Download it and serve it from your own site (see step 1).
 
 ## What you need
 
@@ -14,7 +30,7 @@ Status: draft. Not published. Web push stays "coming soon" on notifysphere.net u
 
 ## 1. Add the service worker
 
-Copy `dist/notifysphere-sw.js` to the root of your site, so it loads from `https://yoursite.com/notifysphere-sw.js`.
+Copy `dist/notifysphere-sw.js` to the root of your site, so it loads from `https://yoursite.com/notifysphere-sw.js`. Browsers only allow a service worker from your own domain, so it can't be loaded from the CDN.
 
 Already have a service worker? Add one line to it instead:
 
@@ -24,11 +40,13 @@ importScripts('/notifysphere-sw.js');
 
 ## 2. Add the script
 
-ES module:
+With npm (React, Next.js, Vue, any bundler), `import NotifySphere from 'notifysphere-web';` and call it the same way as below.
+
+ES module in plain HTML:
 
 ```html
 <script type="module">
-  import NotifySphere from '/notifysphere.mjs';
+  import NotifySphere from 'https://cdn.jsdelivr.net/npm/notifysphere-web/dist/notifysphere.mjs';
 
   NotifySphere.init({
     appId: 'YOUR_NOTIFYSPHERE_APP_ID',
