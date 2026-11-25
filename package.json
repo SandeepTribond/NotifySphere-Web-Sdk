@@ -1,0 +1,20 @@
+{
+  "name": "notifysphere-web",
+  "version": "0.1.0",
+  "description": "notifySphere web push SDK and service worker: collect browser subscribers and receive pushes sent from the notifySphere dashboard.",
+  "type": "module",
+  "main": "dist/notifysphere.mjs",
+  "module": "dist/notifysphere.mjs",
+  "exports": {
+    ".": "./dist/notifysphere.mjs",
+    "./notifysphere-sw.js": "./dist/notifysphere-sw.js"
+  },
+  "files": ["dist", "README.md"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "demo": "node scripts/build.mjs && node demo/server.mjs"
+  },
+  "keywords": ["web push", "push notifications", "service worker", "notifysphere"],
+  "license": "MIT"
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>notifySphere web push demo</title>
+  <style>
+    body { font: 15px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; max-width: 680px; margin: 32px auto; padding: 0 16px; color: #111; }
+    button { font: inherit; padding: 8px 14px; margin: 4px 4px 4px 0; border-radius: 8px; border: 1px solid #ccc; background: #fff; cursor: pointer; }
+    button.primary { background: #2563eb; color: #fff; border-color: #2563eb; }
+    input { font: inherit; padding: 6px 8px; border: 1px solid #ccc; border-radius: 6px; width: 160px; }
+    #status { background: #f5f5f5; padding: 12px; border-radius: 8px; white-space: pre-wrap; font: 13px/1.4 ui-monospace, Menlo, monospace; }
+    fieldset { border: 1px solid #e5e5e5; border-radius: 8px; margin: 16px 0; }
+  </style>
+</head>
+<body>
+  <h1>notifySphere web push demo</h1>
+  <p>Subscribe this browser, then send a push from the notifySphere dashboard (Messages) or the REST send API to the subscription ID below.</p>
+
+  <fieldset>
+    <legend>Subscribe</legend>
+    <button class="primary" id="subscribe">Subscribe</button>
+    <button id="prompt">Show soft prompt</button>
+    <button id="unsubscribe">Unsubscribe</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>User</legend>
+    <input id="uid" placeholder="user id" value="web-demo-1" />
+    <input id="email" placeholder="email" value="" />
+    <button id="identify">identify()</button>
+    <button id="logout">logout()</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>Tags</legend>
+    <input id="tkey" placeholder="key" value="plan" />
+    <input id="tval" placeholder="value" value="free" />
+    <button id="tags">setTags()</button>
+  </fieldset>
+
+  <div id="status">loading…</div>
+
+  <script type="module">
+    import NotifySphere from '/notifysphere.mjs';
+    import config from '/config.local.js';
+
+    const $ = (id) => document.getElementById(id);
+    async function show(note) {
+      const sid = await NotifySphere.getSubscriptionId();
+      $('status').textContent =
+        (note ? note + '\n' : '') +
+        'supported: ' + NotifySphere.isSupported() + '\n' +
+        'permission: ' + NotifySphere.getPermission() + '\n' +
+        'subscription_id: ' + (sid || '(none)');
+    }
+    const run = (fn, label) => async () => {
+      try { await fn(); await show(label + ': ok'); }
+      catch (e) { await show(label + ' failed: ' + e.message); }
+    };
+
+    NotifySphere.init({ ...config, debug: true }).then(() => show('ready'), (e) => show('init failed: ' + e.message));
+
+    $('subscribe').onclick = run(() => NotifySphere.subscribe(), 'subscribe');
+    $('prompt').onclick = run(() => NotifySphere.showPrompt({ title: 'Get product updates', message: 'We send 1 to 2 updates a month.' }), 'prompt');
+    $('unsubscribe').onclick = run(() => NotifySphere.unsubscribe(), 'unsubscribe');
+    $('identify').onclick = run(() => NotifySphere.identify({ id: $('uid').value, email: $('email').value || undefined }), 'identify');
+    $('logout').onclick = run(() => NotifySphere.logout(), 'logout');
+    $('tags').onclick = run(() => NotifySphere.setTags({ [$('tkey').value]: $('tval').value }), 'setTags');
+  </script>
+</body>
+</html>
