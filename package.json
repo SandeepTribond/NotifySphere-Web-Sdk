@@ -16,7 +16,7 @@
     "demo": "node scripts/build.mjs && node demo/server.mjs"
   },
   "keywords": ["web push", "web push notifications", "push notifications", "browser notifications", "service worker", "firebase cloud messaging", "fcm", "notifysphere"],
-  "homepage": "https://notifysphere.net",
+  "homepage": "https://notifysphere.net/docs/web-push?utm_source=npm&utm_medium=package",
   "author": "notifySphere (https://notifysphere.net)",
   "license": "MIT"
 }
