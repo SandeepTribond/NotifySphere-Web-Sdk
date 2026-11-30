@@ -29,6 +29,13 @@
     "notifysphere"
   ],
   "homepage": "https://notifysphere.net/docs/web-push?utm_source=npm&utm_medium=package",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SandeepTribond/NotifySphere-Web-Sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SandeepTribond/NotifySphere-Web-Sdk/issues"
+  },
   "author": "notifySphere (https://notifysphere.net)",
   "license": "MIT"
 }
