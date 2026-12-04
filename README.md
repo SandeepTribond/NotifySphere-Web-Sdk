@@ -108,3 +108,11 @@ Demo config: copy `demo/config.example.js` to `demo/config.local.js` (gitignored
 ## Browser support
 
 Chrome, Edge, Firefox, Opera (desktop and Android). Safari on macOS 13+. iPhone and iPad (iOS 16.4+) only when the site is added to the Home Screen. Not yet tested: everything except Chrome desktop is still to verify.
+
+## Guides and free tools
+
+- [Web push setup docs](https://notifysphere.net/docs/web-push)
+- [Send yourself a test web push in 2 minutes, no account](https://notifysphere.net/try)
+- [VAPID key generator](https://notifysphere.net/tools/vapid-key-generator) and [push notification preview](https://notifysphere.net/tools/push-notification-preview)
+- [Push notification service providers compared](https://notifysphere.net/blog/push-notification-service-providers)
+- [Push notification automation: 6 flows with examples](https://notifysphere.net/blog/push-notification-automation)

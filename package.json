@@ -1,6 +1,6 @@
 {
   "name": "notifysphere-web",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "notifySphere web push SDK and service worker: collect browser subscribers and receive pushes sent from the notifySphere dashboard.",
   "type": "module",
   "main": "dist/notifysphere.mjs",
